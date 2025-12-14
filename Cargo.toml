@@ -1,0 +1,45 @@
+[package]
+name = "large-file-cleaner"
+version = "0.1.0"
+edition = "2021"
+authors = ["Andrew Hyte"]
+description = "Interactive TUI for finding and deleting large files"
+
+[dependencies]
+# TUI Framework
+ratatui = "0.26"
+crossterm = "0.27"
+
+# File Walking & Scanning
+jwalk = "0.8"
+ignore = "0.4"
+
+# CLI Parsing
+clap = { version = "4.5", features = ["derive", "cargo"] }
+
+# Utilities
+humansize = "2.1"
+chrono = "0.4"
+dirs = "5.0"
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Parallelism
+rayon = "1.10"
+crossbeam-channel = "0.5"
+
+# Serialization (for config)
+serde = { version = "1.0", features = ["derive"] }
+toml = "0.8"
+
+# Safe deletion
+trash = "3.0"
+
+[dev-dependencies]
+tempfile = "3.10"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
